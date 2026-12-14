@@ -70,7 +70,8 @@ h1 em{font-style:normal;color:var(--gold-hi)}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 .prize svg{width:15px;height:15px;flex:none;color:var(--gold)}
-@media (min-width:1680px){.prize{position:absolute;right:28px;top:30px;margin:0}}
+/* 넓은 화면: 제목(최대 48px, 약 720px 폭)과 겹치지 않게 화면 오른쪽 위 끝에 붙임 */
+@media (min-width:1680px){.prize{position:absolute;right:calc(24px - (100vw - 1180px) / 2);top:24px;margin:0;padding:6px 12px;font-size:12px}}
 
 .stage{position:relative;z-index:2;flex:none;margin-top:6px}
 .stage canvas{position:absolute;pointer-events:none}
