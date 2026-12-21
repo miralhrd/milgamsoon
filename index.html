@@ -417,7 +417,7 @@ h1 em{font-style:normal;color:var(--gold-hi)}
       </div>
       <label class="fld">감사한 순간
         <textarea name="msg" rows="6" placeholder="올해 재단에서 우리가 함께 만들어 낸 감사의 순간을 공유해 주세요."></textarea>
-        <span class="cnt" id="cntBox"><span id="cntMsg">최소 100자 이상 적어 주세요</span> · <b id="cnt">0</b>자</span>
+        <span class="cnt" id="cntBox"><span id="cntMsg">한두 문장도 좋아요</span> · <b id="cnt">0</b>자</span>
       </label>
       <fieldset class="pick">
         <legend>공개 방식 <small>(둘 중 하나를 골라 주세요)</small></legend>
@@ -459,7 +459,7 @@ const CONFIG = {
   OPEN_FROM:  "2026-12-14",   // 사연 접수 시작
   OPEN_UNTIL: "2026-12-23",   // 사연 접수 마지막 날
   REVEAL_ON:  "2026-12-28",   // 전체 공개일
-  MIN_LEN:    100,            // 사연 최소 글자 수
+  MIN_LEN:    10,             // 사연 최소 글자 수 (12-21 100자 → 10자)
   MAX_LEN:    600,            // 사연 최대 글자 수(넘치면 입력이 막힘)
   AUTO_MS:    6000,           // 전체 감상 '자동 넘김' 간격(밀리초)
   POLL_MS:    45000,          // 새 사연 확인 간격(밀리초)
@@ -1256,7 +1256,7 @@ fe.msg.setAttribute('maxlength', CONFIG.MAX_LEN);
 function updateCount(){
   const n = fe.msg.value.trim().length, ok = n >= CONFIG.MIN_LEN;
   $('#cnt').textContent = n;
-  $('#cntMsg').textContent = ok ? '✓ 최소 ' + CONFIG.MIN_LEN + '자를 넘었어요' : '최소 ' + CONFIG.MIN_LEN + '자 이상 적어 주세요';
+  $('#cntMsg').textContent = ok ? '✓ 보낼 수 있어요' : (n ? CONFIG.MIN_LEN + '자 이상이면 보낼 수 있어요' : '한두 문장도 좋아요');
   $('#cntBox').classList.toggle('ok', ok);
 }
 fe.msg.addEventListener('input', updateCount);
@@ -1290,7 +1290,7 @@ form.addEventListener('submit', async e => {
   const err = $('#formErr');
   if (!dept) { err.textContent = '부서를 적어 주세요.'; fe.dept.focus(); return; }
   if (!name) { err.textContent = '이름을 적어 주세요. (추첨에 쓰여요)'; fe.name.focus(); return; }
-  if (msg.length < CONFIG.MIN_LEN) { err.textContent = '감사한 순간을 최소 ' + CONFIG.MIN_LEN + '자 이상 적어 주세요. (지금 ' + msg.length + '자)'; fe.msg.focus(); return; }
+  if (msg.length < CONFIG.MIN_LEN) { err.textContent = '감사한 순간을 ' + CONFIG.MIN_LEN + '자 이상 적어 주세요. (지금 ' + msg.length + '자)'; fe.msg.focus(); return; }
   const disclose = fe.disclose.value;
   if (disclose !== 'anon' && disclose !== 'name') { err.textContent = '공개 방식(익명 공개 / 이름 공개)을 골라 주세요.'; fe.disclose[0].focus(); return; }
   err.textContent = ''; sending = true;
