@@ -1323,7 +1323,7 @@ function updateTexts(){
   $('#ddayTxt').textContent = S.phase === 'revealed' ? '지금 공개 중' : (dd === 0 ? '공개 D-DAY' : '공개 D-' + dd);
   const n = S.notes.length, fp = formPhase();
   $('#count').innerHTML = n
-    ? '<b>' + n + '</b>개의 감사가 트리를 밝혔어요'
+    ? '직원들의 사연으로 밝혀진 밀감순 트리'
     : (S.phase === 'before' ? mdKo(CONFIG.OPEN_FROM) + '부터 사연이 도착할 때마다 전구가 하나씩 켜져요' : '첫 번째 전구를 밝혀 주세요');
   const touch = isTouch(), rd = md(CONFIG.REVEAL_ON).replace(/\(.\)/, '');
   $('#hint').textContent = touch
